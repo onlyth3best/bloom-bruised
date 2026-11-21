@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://cp4h5x4klgb12" path="res://_FILES_/w95fa/W95F.otf" id="2_4tqag"]
 [ext_resource type="Texture2D" uid="uid://40gmwdw7n3k2" path="res://_FILES_/title-expedition-v2.png" id="2_5iu5f"]
 [ext_resource type="FontFile" uid="uid://ltonykgg8cng" path="res://_FILES_/mini_pixel_7/mini_pixel-7.ttf" id="3_4tqag"]
+[ext_resource type="FontFile" uid="uid://c6v2lfcbqyb86" path="res://_FILES_/w95fa/w95f.woff" id="4_iefns"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_tyfq0"]
 size = Vector3(250, 350, 0)
@@ -22,132 +23,6 @@ colors = PackedColorArray(0.11663408, 0.2565614, 0.15864074, 1, 0.02273438, 0.15
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_tyfq0"]
 gradient = SubResource("Gradient_5iu5f")
-
-[sub_resource type="Animation" id="Animation_iefns"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-7, 32)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.17453292]
-}
-
-[sub_resource type="Animation" id="Animation_t54vx"]
-resource_name = "hover"
-length = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.23333333),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-7, 32), Vector2(233, 107)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.23333333),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.7, 1.7)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.23333333),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.17453292, 0.0]
-}
-
-[sub_resource type="Animation" id="Animation_6c7f2"]
-resource_name = "unhover"
-length = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(233, 107), Vector2(-7, 32)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1.7, 1.7), Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 0.17453292]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_esw8f"]
-_data = {
-&"RESET": SubResource("Animation_iefns"),
-&"hover": SubResource("Animation_t54vx"),
-&"unhover": SubResource("Animation_6c7f2")
-}
 
 [node name="start" type="Control" unique_id=1403607419]
 layout_mode = 3
@@ -174,10 +49,12 @@ offset_top = -179.0
 offset_right = 692.00006
 offset_bottom = 741.0
 rotation = 0.2617994
-color = Color(0.21428123, 0.57136065, 0.475106, 0.13725491)
+color = Color(0.8835291, 0.21621078, 0.13322979, 0.13725491)
 
 [node name="windowmain" type="MeshInstance2D" parent="." unique_id=246743877]
-position = Vector2(987, 435)
+position = Vector2(1018.00006, 492)
+rotation = 0.2617994
+scale = Vector2(0.6589474, 0.6589474)
 mesh = SubResource("BoxMesh_tyfq0")
 texture = SubResource("GradientTexture2D_8q82w")
 
@@ -218,17 +95,46 @@ theme_override_font_sizes/font_size = 17
 text = "bloom-bruised.exe"
 underline = 1
 
-[node name="start" type="ColorRect" parent="." unique_id=2135995301]
-custom_minimum_size = Vector2(260, 130)
-layout_mode = 0
-offset_left = -7.0
-offset_top = 32.0
-offset_right = 253.0
-offset_bottom = 162.0
-rotation = 0.17453292
-color = Color(0.11697496, 0.20404962, 0.33399895, 1)
+[node name="Label" type="Label" parent="windowmain" unique_id=979967037]
+offset_left = -80.0
+offset_top = 3.0
+offset_right = 34.0
+offset_bottom = 26.0
+rotation = -0.87266463
+theme_override_fonts/font = ExtResource("4_iefns")
+theme_override_font_sizes/font_size = 23
+text = "submitted to:"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="start" unique_id=127931727]
+[node name="Label2" type="Label" parent="windowmain" unique_id=1886004527]
+offset_left = -35.0
+offset_top = 122.0
+offset_right = 151.0
+offset_bottom = 145.0
+rotation = -0.87266463
+theme_override_fonts/font = ExtResource("4_iefns")
+theme_override_font_sizes/font_size = 23
+text = "made by onlyth3best"
+
+[node name="main" type="VBoxContainer" parent="." unique_id=1841277046]
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = 12.0
+offset_right = 495.0
+offset_bottom = 12.0
+grow_vertical = 2
+theme_override_constants/separation = 70
+
+[node name="start" type="ColorRect" parent="main" unique_id=2135995301]
+custom_minimum_size = Vector2(360, 160)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="main/start" unique_id=127931727]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -237,20 +143,50 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 15
 
-[node name="header" type="Label" parent="start/VBoxContainer" unique_id=995962497]
+[node name="header" type="Label" parent="main/start/VBoxContainer" unique_id=995962497]
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.7647059)
 theme_override_fonts/font = ExtResource("2_4tqag")
-text = "         lepidoptera.exe"
+text = "         …or press ENTER…"
 vertical_alignment = 1
 
-[node name="start_button" type="LinkButton" parent="start/VBoxContainer" unique_id=18208612]
+[node name="start_button" type="LinkButton" parent="main/start/VBoxContainer" unique_id=18208612]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_4tqag")
 theme_override_font_sizes/font_size = 55
 text = "  B E G I N ?"
 underline = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="start" unique_id=1905505239]
-libraries/ = SubResource("AnimationLibrary_esw8f")
+[node name="about" type="ColorRect" parent="main" unique_id=84922704]
+custom_minimum_size = Vector2(360, 160)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="main/about" unique_id=1584881492]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="header" type="Label" parent="main/about/VBoxContainer" unique_id=581457981]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7647059)
+theme_override_fonts/font = ExtResource("2_4tqag")
+text = "         …uh I'm still working on this bit sorry…"
+vertical_alignment = 1
+
+[node name="about_button" type="LinkButton" parent="main/about/VBoxContainer" unique_id=1575376634]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4tqag")
+theme_override_font_sizes/font_size = 55
+text = "  A B O U T …"
+underline = 1
+
+[connection signal="pressed" from="main/start/VBoxContainer/start_button" to="." method="_on_start_button_pressed"]
