@@ -6,14 +6,29 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tyfq0"]
 
-[node name="player" type="CharacterBody3D" unique_id=430894914]
+[node name="player" type="CharacterBody3D" unique_id=430894914 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_vu36k")
+camera = NodePath("Camera3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1758795632]
+visible = false
 mesh = SubResource("CapsuleMesh_evtce")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1020152645]
 shape = SubResource("CapsuleShape3D_tyfq0")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=201073777]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0946481, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.449456, 0)
+fov = 85.5
+far = 20.38
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=263000513]
+transform = Transform3D(2, 0, 0, 0, -8.742278e-08, -2, 0, 2, -8.742278e-08, 0, 0, 0)
+collide_with_areas = true
+
+[node name="baterka" type="SpotLight3D" parent="Camera3D" unique_id=2001634091]
+light_color = Color(0.6517815, 0.44505334, 0.09548671, 1)
+light_energy = 10.0
+light_indirect_energy = 10.0
+light_size = 1.0
+distance_fade_enabled = true

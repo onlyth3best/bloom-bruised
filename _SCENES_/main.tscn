@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://vmp111aidk8d"]
 
+[ext_resource type="Script" uid="uid://g72gpm8km67k" path="res://_SCENES_/main.gd" id="1_nc7f7"]
 [ext_resource type="PackedScene" uid="uid://beulbmkyrlwuw" path="res://_SCENES_/player.tscn" id="1_xwx6l"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rxq1d"]
@@ -30,8 +31,9 @@ size = Vector3(4.5, 6, 2)
 size = Vector3(4.5, 6, 2)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8f4lq"]
-sky_top_color = Color(0.18014193, 0.49837738, 0.5429899, 1)
-sky_horizon_color = Color(0.7964334, 0.6157753, 0.42567125, 1)
+sky_top_color = Color(0.15251577, 0.29373375, 0.24665526, 1)
+sky_horizon_color = Color(0.1058911, 0.28101596, 0.33028877, 1)
+energy_multiplier = 0.2
 
 [sub_resource type="Sky" id="Sky_jrb86"]
 sky_material = SubResource("ProceduralSkyMaterial_8f4lq")
@@ -42,6 +44,7 @@ sky = SubResource("Sky_jrb86")
 ambient_light_color = Color(0.87747514, 0.66834056, 0.30806768, 1)
 
 [node name="main" type="Node3D" unique_id=1199107661]
+script = ExtResource("1_nc7f7")
 
 [node name="floor1" type="StaticBody3D" parent="." unique_id=1494289083]
 
@@ -132,4 +135,6 @@ environment = SubResource("Environment_evtce")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=57421021]
 transform = Transform3D(-0.66201264, 0.28540766, -0.6930237, -0.052327793, 0.9047999, 0.4226097, 0.74766374, 0.3160373, -0.58405423, 0, 20.747799, 0)
 light_color = Color(0.76587915, 0.6786545, 0.5107639, 1)
+light_energy = 0.1
+shadow_enabled = true
 sky_mode = 1
