@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c6fo0qacmsoyo"
+path="res://.godot/imported/footstep noise.mp3-05cc92a49ddb9fb071e3badef78f7ad5.mp3str"
+
+[deps]
+
+source_file="res://_FILES_/_SOUNDS/footstep noise.mp3"
+dest_files=["res://.godot/imported/footstep noise.mp3-05cc92a49ddb9fb071e3badef78f7ad5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

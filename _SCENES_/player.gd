@@ -1,5 +1,9 @@
 extends CharacterBody3D
 
+# - - - INTERACTION yayyy - - - #
+@onready var raycast : RayCast3D = $Camera3D/InteractionRay
+var current_interactable = null
+# - - - - - - - - - - - - - - - #
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
@@ -34,6 +38,10 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, current_speed)
 
 	move_and_slide()
+	
+	# - - - INTERACTION yayyy - - - #
+	check_hover_collision()
+	# - - - - - - - - - - - - - - - #
 
 # - - - - - - - #
 
@@ -60,3 +68,32 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+# - - - INTERACTION yayyy - - - #
+# - from my other project… :3 - #
+func check_hover_collision():
+	if raycast.is_colliding():
+		var hover_collider = raycast.get_collider()
+		if hover_collider and is_instance_valid(hover_collider) and hover_collider.has_method("interact") and hover_collider.has_method("show_prompt"):
+			if current_interactable != hover_collider:
+				if current_interactable:
+					current_interactable.hide_prompt()
+				current_interactable = hover_collider
+				current_interactable.show_prompt()
+		else:
+			hide_current_prompt()
+	else:
+		hide_current_prompt()
+
+func hide_current_prompt():
+	if current_interactable:
+		current_interactable.hide_prompt()
+		current_interactable = null
+
+func activate():
+	var hit = raycast.get_collider()
+	if cursor_locked and raycast.is_colliding():
+		if hit and hit.has_method("interact"):
+			hit.interact()
+# - - - - - - - - - - - - - - - #

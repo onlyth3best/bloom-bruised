@@ -22,7 +22,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.449456, 0)
 fov = 85.5
 far = 20.38
 
-[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=263000513]
+[node name="InteractionRay" type="RayCast3D" parent="Camera3D" unique_id=263000513]
 transform = Transform3D(2, 0, 0, 0, -8.742278e-08, -2, 0, 2, -8.742278e-08, 0, 0, 0)
 collide_with_areas = true
 
@@ -30,5 +30,5 @@ collide_with_areas = true
 light_color = Color(0.6517815, 0.44505334, 0.09548671, 1)
 light_energy = 10.0
 light_indirect_energy = 10.0
-light_size = 1.0
+light_size = 0.1
 distance_fade_enabled = true

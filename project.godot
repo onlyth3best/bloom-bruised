@@ -30,6 +30,8 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 folder_colors={
 "res://_FILES_/": "red",
+"res://_FILES_/_MODELS/": "yellow",
+"res://_FILES_/_SOUNDS/": "yellow",
 "res://_FILES_/mini_pixel_7/": "orange",
 "res://_FILES_/pixelfy/": "orange",
 "res://_FILES_/w95fa/": "orange",

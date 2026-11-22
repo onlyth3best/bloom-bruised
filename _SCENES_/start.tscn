@@ -44,17 +44,17 @@ color = Color(0, 0, 0, 1)
 
 [node name="light" type="ColorRect" parent="." unique_id=1905097656]
 layout_mode = 0
-offset_left = 42.0
-offset_top = -179.0
-offset_right = 692.00006
-offset_bottom = 741.0
+offset_left = -175.00003
+offset_top = -325.0
+offset_right = 475.00003
+offset_bottom = 595.0
 rotation = 0.2617994
 color = Color(0.8835291, 0.21621078, 0.13322979, 0.13725491)
 
 [node name="windowmain" type="MeshInstance2D" parent="." unique_id=246743877]
-position = Vector2(1018.00006, 492)
+position = Vector2(506, 246)
 rotation = 0.2617994
-scale = Vector2(0.6589474, 0.6589474)
+scale = Vector2(0.279, 0.279)
 mesh = SubResource("BoxMesh_tyfq0")
 texture = SubResource("GradientTexture2D_8q82w")
 
@@ -118,13 +118,16 @@ text = "made by onlyth3best"
 [node name="main" type="VBoxContainer" parent="." unique_id=1841277046]
 custom_minimum_size = Vector2(470, 0)
 layout_mode = 1
-anchors_preset = 9
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 25.0
-offset_top = 12.0
-offset_right = 495.0
-offset_bottom = 12.0
+offset_left = -1.000001
+offset_top = 5.9999995
+offset_right = -1.0
+offset_bottom = 72.0
+grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.6074114, 0.6074114)
 theme_override_constants/separation = 70
 
 [node name="start" type="ColorRect" parent="main" unique_id=2135995301]
