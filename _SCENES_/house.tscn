@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://3ntitohv48c2" path="res://_SCENES_/switch.gd" id="1_kt3g8"]
 [ext_resource type="FontFile" uid="uid://ltonykgg8cng" path="res://_FILES_/mini_pixel_7/mini_pixel-7.ttf" id="2_pjk6r"]
 [ext_resource type="Texture2D" uid="uid://c2ngknmmq7rf" path="res://_FILES_/flower1.png" id="3_q8skk"]
+[ext_resource type="Script" uid="uid://cn1n8qf6xcacq" path="res://_SCENES_/switch_2.gd" id="3_t2bmd"]
+[ext_resource type="Script" uid="uid://c7hr5gabo1ixy" path="res://_SCENES_/yellow_flower.gd" id="4_8poa5"]
+[ext_resource type="Texture2D" uid="uid://by1w6cwtws3to" path="res://_FILES_/flower2.png" id="5_1onqj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rxq1d"]
 size = Vector3(30, 0, 30)
@@ -528,8 +531,8 @@ font = ExtResource("2_pjk6r")
 outline_size = 6
 
 [node name="switch2" type="Area3D" parent="." unique_id=221739390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7106602, 3.5265718)
-script = ExtResource("1_kt3g8")
+transform = Transform3D(-0.24551009, 0, -0.969394, 0, 1, 0, 0.969394, 0, -0.24551009, -7.2300067, 2.7106605, -14.120412)
+script = ExtResource("3_t2bmd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="switch2" unique_id=224087854]
 shape = SubResource("SphereShape3D_62pbx")
@@ -553,6 +556,14 @@ light_indirect_energy = 6.0
 light_size = 0.7
 area_range = 7.0
 
+[node name="temp2" type="AreaLight3D" parent="." unique_id=2095643253]
+transform = Transform3D(0.9963432, -5.567501e-09, -0.08544191, 0.082113996, 0.2763723, 0.9575363, 0.02361377, -0.9610507, 0.27536166, -7.5891414, 4.4401546, -14.575995)
+visible = false
+light_color = Color(0.8978312, 0.7750884, 0.6764999, 1)
+light_indirect_energy = 6.0
+light_size = 0.7
+area_range = 7.0
+
 [node name="flowers" type="Node3D" parent="." unique_id=980271664]
 
 [node name="YELLOW" type="Sprite3D" parent="flowers" unique_id=1751319345]
@@ -561,7 +572,20 @@ billboard = 2
 texture = ExtResource("3_q8skk")
 
 [node name="Area3D" type="Area3D" parent="flowers/YELLOW" unique_id=1745871417]
+script = ExtResource("4_8poa5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="flowers/YELLOW/Area3D" unique_id=1314894351]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_tyfq0")
+
+[node name="PINK" type="Sprite3D" parent="flowers" unique_id=1771847560]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -11.251301, 0.6676413, 8.73168)
+billboard = 2
+texture = ExtResource("5_1onqj")
+
+[node name="Area3D" type="Area3D" parent="flowers/PINK" unique_id=1823741018]
+script = ExtResource("4_8poa5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="flowers/PINK/Area3D" unique_id=1125059658]
 transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
 shape = SubResource("SphereShape3D_tyfq0")
