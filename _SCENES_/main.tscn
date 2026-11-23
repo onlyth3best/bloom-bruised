@@ -7,14 +7,40 @@
 [ext_resource type="PackedScene" uid="uid://dofiht3fmb4v7" path="res://_FILES_/_MODELS/rubber_duck_toy_1k.gltf/rubber_duck_toy_1k.gltf" id="5_oyd8f"]
 [ext_resource type="Script" uid="uid://dsf1cwyr8h23q" path="res://_SCENES_/duck.gd" id="6_623cq"]
 [ext_resource type="FontFile" uid="uid://ltonykgg8cng" path="res://_FILES_/mini_pixel_7/mini_pixel-7.ttf" id="7_iyvlp"]
+[ext_resource type="Script" uid="uid://3ntitohv48c2" path="res://_SCENES_/switch.gd" id="8_ihomf"]
+[ext_resource type="AudioStream" uid="uid://bx6dixvjbu0g4" path="res://_FILES_/_SOUNDS/455324__rambler52__heavy-door-creaking_05.wav" id="9_62pbx"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_iyvlp"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8f4lq"]
+sky_top_color = Color(0.15251577, 0.29373375, 0.24665526, 1)
+sky_horizon_color = Color(0.1058911, 0.28101596, 0.33028877, 1)
+energy_multiplier = 0.2
+
+[sub_resource type="Sky" id="Sky_jrb86"]
+sky_material = SubResource("ProceduralSkyMaterial_8f4lq")
+
+[sub_resource type="Environment" id="Environment_evtce"]
+background_mode = 2
+sky = SubResource("Sky_jrb86")
+ambient_light_color = Color(0.87747514, 0.66834056, 0.30806768, 1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0f3rq"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("3_pa6b8")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tyfq0"]
+radius = 0.7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_evtce"]
+radius = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rxq1d"]
 size = Vector3(30, 0, 30)
 
 [sub_resource type="BoxMesh" id="BoxMesh_y0sim"]
 size = Vector3(30, 0, 30)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8f4lq"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_pjk6r"]
 size = Vector3(20, 0.2, 20)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8q82w"]
@@ -39,7 +65,7 @@ size = Vector3(20, 0.2, 20)
 size = Vector3(10, 6, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_nkxmb"]
-size = Vector3(10, 6, 0.2)
+size = Vector3(10, 6, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_71x6l"]
 size = Vector3(15, 1.5, 0.2)
@@ -108,39 +134,105 @@ size = Vector3(0.5, 5, 0.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jrb86"]
 size = Vector3(0.5, 5, 0.5)
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8f4lq"]
-sky_top_color = Color(0.15251577, 0.29373375, 0.24665526, 1)
-sky_horizon_color = Color(0.1058911, 0.28101596, 0.33028877, 1)
-energy_multiplier = 0.2
+[sub_resource type="SphereShape3D" id="SphereShape3D_62pbx"]
 
-[sub_resource type="Sky" id="Sky_jrb86"]
-sky_material = SubResource("ProceduralSkyMaterial_8f4lq")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jrb86"]
+albedo_color = Color(0.9027943, 0.73917526, 0.47063315, 1)
+metallic = 1.0
+roughness = 0.53
+emission_enabled = true
+emission = Color(0.8013054, 0.7367057, 0.7612449, 1)
 
-[sub_resource type="Environment" id="Environment_evtce"]
-background_mode = 2
-sky = SubResource("Sky_jrb86")
-ambient_light_color = Color(0.87747514, 0.66834056, 0.30806768, 1)
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0f3rq"]
-random_pitch = 1.0594631
-streams_count = 1
-stream_0/stream = ExtResource("3_pa6b8")
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_tyfq0"]
-radius = 0.7
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_evtce"]
-radius = 0.4
+[sub_resource type="SphereMesh" id="SphereMesh_evtce"]
 
 [node name="main" type="Node3D" unique_id=1199107661]
 script = ExtResource("1_nc7f7")
+
+[node name="player" parent="." unique_id=430894914 instance=ExtResource("1_xwx6l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.779613, 1.3982446, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=698369191]
+environment = SubResource("Environment_evtce")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=57421021]
+transform = Transform3D(-0.66201264, 0.28540766, -0.6930237, -0.052327793, 0.9047999, 0.4226097, 0.74766374, 0.3160373, -0.58405423, 0, 20.747799, 0)
+light_color = Color(0.76587915, 0.6786545, 0.5107639, 1)
+light_energy = 0.1
+shadow_enabled = true
+sky_mode = 1
+
+[node name="Node3D" type="Node3D" parent="." unique_id=286605844]
+
+[node name="creak" type="AudioStreamPlayer3D" parent="Node3D" unique_id=927184352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4597452, 0.639318, -1.4832795)
+stream = SubResource("AudioStreamRandomizer_0f3rq")
+volume_db = 40.0
+
+[node name="creak_area" type="Area3D" parent="Node3D" unique_id=1236585952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7619486, 0.6794292, 5.8336644)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/creak_area" unique_id=1040777315]
+shape = SubResource("SphereShape3D_tyfq0")
+
+[node name="temp2" type="AreaLight3D" parent="." unique_id=1197579183]
+transform = Transform3D(0.9963432, -5.567501e-09, -0.08544191, 0.082113996, 0.2763723, 0.9575363, 0.02361377, -0.9610507, 0.27536166, 3.1919537, 18.935131, -3.637825)
+visible = false
+light_color = Color(0.8978312, 0.7750884, 0.6764999, 1)
+light_energy = 2.258
+light_indirect_energy = 6.973
+light_size = 0.731
+light_specular = 9.036
+area_range = 22.32
+
+[node name="Sofa_01_1k" parent="." unique_id=1956744596 instance=ExtResource("4_jlp3m")]
+transform = Transform3D(-3, 0, -4.5298742e-07, 0, 3, 0, 4.5298742e-07, 0, -3, 3.7593257, 0.0005869904, 7.0941653)
+
+[node name="duck" parent="." unique_id=284180438 instance=ExtResource("5_oyd8f")]
+transform = Transform3D(0.08087314, 0, -1.8920078, 0, 1.8937355, 0, 1.8920078, 0, 0.08087314, 5.0139017, -0.00055627525, 9.975386)
+
+[node name="Area3D" type="Area3D" parent="duck" unique_id=1249818822]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0.06764859, 0)
+script = ExtResource("6_623cq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="duck/Area3D" unique_id=380278413]
+shape = SubResource("SphereShape3D_evtce")
+
+[node name="InteractText" type="Label3D" parent="duck/Area3D" unique_id=1035883120]
+transform = Transform3D(1, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 1, 0, 0.46112424, 0)
+visible = false
+billboard = 1
+text = "Press E to interact"
+font = ExtResource("7_iyvlp")
+outline_size = 6
+
+[node name="Control" type="Control" parent="." unique_id=1554425744]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=1444185257]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="house" type="Node3D" parent="." unique_id=384437448]
 
 [node name="floor1" type="StaticBody3D" parent="house" unique_id=1936415837]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="house/floor1" unique_id=1043744323]
-shape = SubResource("BoxShape3D_iyvlp")
+shape = SubResource("BoxShape3D_rxq1d")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="house/floor1" unique_id=776875654]
 mesh = SubResource("BoxMesh_y0sim")
@@ -149,7 +241,7 @@ mesh = SubResource("BoxMesh_y0sim")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.910449, -3.5079422)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="house/floor2" unique_id=1899210300]
-shape = SubResource("BoxShape3D_8f4lq")
+shape = SubResource("BoxShape3D_pjk6r")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="house/floor2" unique_id=1711453117]
 mesh = SubResource("BoxMesh_8q82w")
@@ -420,7 +512,7 @@ shape = SubResource("BoxShape3D_ctgi2")
 mesh = SubResource("BoxMesh_nkxmb")
 
 [node name="wall23" type="StaticBody3D" parent="house" unique_id=859488584]
-transform = Transform3D(0.110021815, -0.85479057, 0.5071766, 0.9145081, -0.11281411, -0.38851988, 0.3893198, 0.5065631, 0.7693004, -9.757276, 8.9769945, -11.49616)
+transform = Transform3D(0.06641513, -0.90544224, 0.41924173, 0.9145082, -0.11281412, -0.3885199, 0.3990787, 0.4092039, 0.8205413, -9.757276, 8.9769945, -11.848595)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="house/wall23" unique_id=1041639169]
 shape = SubResource("BoxShape3D_ctgi2")
@@ -527,83 +619,54 @@ mesh = SubResource("BoxMesh_evtce")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="house/cell4" unique_id=1488851831]
 shape = SubResource("BoxShape3D_jrb86")
 
-[node name="player" parent="." unique_id=430894914 instance=ExtResource("1_xwx6l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.779613, 1.3982446, 0)
+[node name="switch" type="Area3D" parent="house" unique_id=24819201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7106602, 3.5265718)
+script = ExtResource("8_ihomf")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=698369191]
-environment = SubResource("Environment_evtce")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="house/switch" unique_id=1636289146]
+shape = SubResource("SphereShape3D_62pbx")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=57421021]
-transform = Transform3D(-0.66201264, 0.28540766, -0.6930237, -0.052327793, 0.9047999, 0.4226097, 0.74766374, 0.3160373, -0.58405423, 0, 20.747799, 0)
-light_color = Color(0.76587915, 0.6786545, 0.5107639, 1)
-light_energy = 0.1
-shadow_enabled = true
-sky_mode = 1
+[node name="MeshInstance3D" type="MeshInstance3D" parent="house/switch" unique_id=1459077145]
+material_override = SubResource("StandardMaterial3D_jrb86")
+mesh = SubResource("SphereMesh_evtce")
 
-[node name="Node3D" type="Node3D" parent="." unique_id=286605844]
-
-[node name="creak" type="AudioStreamPlayer3D" parent="Node3D" unique_id=927184352]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4597452, 0.639318, -1.4832795)
-stream = SubResource("AudioStreamRandomizer_0f3rq")
-volume_db = 40.0
-
-[node name="creak_area" type="Area3D" parent="Node3D" unique_id=1236585952]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7619486, 0.6794292, 5.8336644)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/creak_area" unique_id=1040777315]
-shape = SubResource("SphereShape3D_tyfq0")
-
-[node name="temp2" type="AreaLight3D" parent="." unique_id=1197579183]
-transform = Transform3D(0.9963432, -5.567501e-09, -0.08544191, 0.082113996, 0.2763723, 0.9575363, 0.02361377, -0.9610507, 0.27536166, 3.1919537, 18.935131, -3.637825)
-visible = false
-light_color = Color(0.8978312, 0.7750884, 0.6764999, 1)
-light_energy = 2.258
-light_indirect_energy = 6.973
-light_size = 0.731
-light_specular = 9.036
-area_range = 22.32
-
-[node name="Sofa_01_1k" parent="." unique_id=1956744596 instance=ExtResource("4_jlp3m")]
-transform = Transform3D(-3, 0, -4.5298742e-07, 0, 3, 0, 4.5298742e-07, 0, -3, 3.7593257, 0.0005869904, 7.0941653)
-
-[node name="duck" parent="." unique_id=284180438 instance=ExtResource("5_oyd8f")]
-transform = Transform3D(0.08087314, 0, -1.8920078, 0, 1.8937355, 0, 1.8920078, 0, 0.08087314, 5.0139017, -0.00055627525, 9.975386)
-
-[node name="Area3D" type="Area3D" parent="duck" unique_id=1249818822]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0.06764859, 0)
-script = ExtResource("6_623cq")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="duck/Area3D" unique_id=380278413]
-shape = SubResource("SphereShape3D_evtce")
-
-[node name="InteractText" type="Label3D" parent="duck/Area3D" unique_id=1035883120]
-transform = Transform3D(1, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 1, 0, 0.46112424, 0)
-visible = false
+[node name="InteractText" type="Label3D" parent="house/switch" unique_id=2043791255]
+transform = Transform3D(1, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 1, 0.5298908, 0.7222173, 0)
 billboard = 1
-text = "Press E to interact"
+text = "Switch on light?"
 font = ExtResource("7_iyvlp")
 outline_size = 6
 
-[node name="Control" type="Control" parent="." unique_id=1554425744]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="switch2" type="Area3D" parent="house" unique_id=285771756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7106602, 3.5265718)
+script = ExtResource("8_ihomf")
 
-[node name="Label" type="Label" parent="Control" unique_id=1444185257]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 6
-text = "+"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="CollisionShape3D" type="CollisionShape3D" parent="house/switch2" unique_id=300376241]
+shape = SubResource("SphereShape3D_62pbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="house/switch2" unique_id=224377423]
+material_override = SubResource("StandardMaterial3D_jrb86")
+mesh = SubResource("SphereMesh_evtce")
+
+[node name="InteractText" type="Label3D" parent="house/switch2" unique_id=1561996538]
+transform = Transform3D(1, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 1, 0.5298908, 0.7222173, 0)
+billboard = 1
+text = "Switch on light?"
+font = ExtResource("7_iyvlp")
+outline_size = 6
+
+[node name="temp" type="AreaLight3D" parent="house" unique_id=918874450]
+transform = Transform3D(0.9963432, -5.567501e-09, -0.08544191, 0.082113996, 0.2763723, 0.9575363, 0.02361377, -0.9610507, 0.27536166, 0.630165, 4.4401546, 3.3752904)
+visible = false
+light_color = Color(0.8978312, 0.7750884, 0.6764999, 1)
+light_indirect_energy = 6.0
+light_size = 0.7
+area_range = 7.0
+
+[node name="door_creak" type="AudioStreamPlayer3D" parent="." unique_id=1889195397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4435644, 0, 8.564888)
+stream = ExtResource("9_62pbx")
+volume_db = -30.0
+max_db = -20.0
 
 [connection signal="body_entered" from="Node3D/creak_area" to="." method="_on_creak_area_body_entered"]
