@@ -7,6 +7,9 @@ func interact():
 	print("you picked up this yellow flower!!")
 	InventoryHandler._add_item("yellowflowerr")
 	sprite.queue_free() # TO DELETE
+	get_parent().get_parent().numOfFlowers += 1
+	
+	
 	
 func show_prompt():
 	prompt_label.visible = true

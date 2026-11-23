@@ -7,7 +7,10 @@
 [ext_resource type="Script" uid="uid://c7hr5gabo1ixy" path="res://_SCENES_/yellow_flower.gd" id="4_8poa5"]
 [ext_resource type="Script" uid="uid://bjfqp4vi3djw5" path="res://_SCENES_/switch_3.gd" id="4_xi5ee"]
 [ext_resource type="Texture2D" uid="uid://by1w6cwtws3to" path="res://_FILES_/flower2.png" id="5_1onqj"]
+[ext_resource type="Script" uid="uid://br1rxhp4p1ir2" path="res://_SCENES_/flowersAll.gd" id="5_jesdl"]
 [ext_resource type="Script" uid="uid://b8ifle6hd7eku" path="res://_SCENES_/pink_flower.gd" id="8_4620m"]
+[ext_resource type="Texture2D" uid="uid://dwhlokvhlctsx" path="res://_FILES_/orangeflower.png" id="9_lagnp"]
+[ext_resource type="Script" uid="uid://cax0g4ah31dd2" path="res://_SCENES_/orange_flower.gd" id="10_jesdl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rxq1d"]
 size = Vector3(30, 0, 30)
@@ -591,6 +594,7 @@ light_size = 0.7
 area_range = 10.0
 
 [node name="flowers" type="Node3D" parent="." unique_id=980271664]
+script = ExtResource("5_jesdl")
 
 [node name="YELLOW" type="Sprite3D" parent="flowers" unique_id=1751319345]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -6.980533, 0.6676413, 8.275908)
@@ -612,6 +616,8 @@ font = ExtResource("2_pjk6r")
 font_size = 195
 outline_size = 6
 
+[node name="AreaLight3D" type="AreaLight3D" parent="flowers/YELLOW" unique_id=1616075293]
+
 [node name="PINK" type="Sprite3D" parent="flowers" unique_id=1476296286]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -11.530142, 0.6676413, 8.275908)
 billboard = 2
@@ -631,3 +637,27 @@ text = "pick up this flower!!"
 font = ExtResource("2_pjk6r")
 font_size = 195
 outline_size = 6
+
+[node name="AreaLight3D" type="AreaLight3D" parent="flowers/PINK" unique_id=951952295]
+
+[node name="ORANGE" type="Sprite3D" parent="flowers" unique_id=396874503]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 3.8400364, 12.44653, -6.7130938)
+billboard = 2
+texture = ExtResource("9_lagnp")
+
+[node name="Area3D" type="Area3D" parent="flowers/ORANGE" unique_id=317711241]
+script = ExtResource("10_jesdl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="flowers/ORANGE/Area3D" unique_id=666236037]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_tyfq0")
+
+[node name="InteractText" type="Label3D" parent="flowers/ORANGE/Area3D" unique_id=136862967]
+transform = Transform3D(1, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 1, 0.52988434, 2.8182344, 0)
+billboard = 1
+text = "pick up this flower!!"
+font = ExtResource("2_pjk6r")
+font_size = 195
+outline_size = 6
+
+[node name="AreaLight3D" type="AreaLight3D" parent="flowers/ORANGE" unique_id=276639511]

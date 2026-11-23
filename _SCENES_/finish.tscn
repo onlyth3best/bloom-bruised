@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c0a044ak3iidp"]
+
+[ext_resource type="FontFile" uid="uid://cp4h5x4klgb12" path="res://_FILES_/w95fa/W95F.otf" id="1_vrobf"]
+[ext_resource type="Script" uid="uid://l6esjcfpa27j" path="res://_SCENES_/finish.gd" id="1_xjpe7"]
+[ext_resource type="Texture2D" uid="uid://dbc1ar4x3t1e4" path="res://_FILES_/Untitled design.png" id="2_xjpe7"]
+
+[node name="finish" type="Control" unique_id=16020634]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xjpe7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=147102822]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1025221885]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 17.0
+offset_right = 198.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("1_vrobf")
+theme_override_font_sizes/font_size = 14
+text = "you got all the flowers!!
+
+that's all there is for now… sorry…
+will add more in the future… yesss
+
+
+Q: quit
+Enter: return to main menu:3"
+vertical_alignment = 1
+
+[node name="UntitledDesign" type="Sprite2D" parent="." unique_id=369665570]
+position = Vector2(344.99997, 163.99998)
+scale = Vector2(1.312573, 1.312573)
+texture = ExtResource("2_xjpe7")

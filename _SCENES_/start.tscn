@@ -44,17 +44,17 @@ color = Color(0, 0, 0, 1)
 
 [node name="light" type="ColorRect" parent="." unique_id=1905097656]
 layout_mode = 0
-offset_left = -175.00003
-offset_top = -325.0
-offset_right = 475.00003
-offset_bottom = 595.0
+offset_left = -266.0
+offset_top = -318.0
+offset_right = 384.00006
+offset_bottom = 602.0
 rotation = 0.2617994
 color = Color(0.8835291, 0.21621078, 0.13322979, 0.13725491)
 
 [node name="windowmain" type="MeshInstance2D" parent="." unique_id=246743877]
-position = Vector2(506, 246)
+position = Vector2(474, 217)
 rotation = 0.2617994
-scale = Vector2(0.279, 0.279)
+scale = Vector2(0.4393667, 0.4393667)
 mesh = SubResource("BoxMesh_tyfq0")
 texture = SubResource("GradientTexture2D_8q82w")
 
@@ -121,9 +121,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1.000001
-offset_top = 5.9999995
-offset_right = -1.0
+offset_left = 8.000001
+offset_top = 6.0
+offset_right = 8.0
 offset_bottom = 72.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -191,5 +191,20 @@ theme_override_fonts/font = ExtResource("3_4tqag")
 theme_override_font_sizes/font_size = 55
 text = "  A B O U T …"
 underline = 1
+
+[node name="Label" type="Label" parent="." unique_id=1406885527]
+layout_mode = 0
+offset_left = 349.0
+offset_top = 31.0
+offset_right = 496.0
+offset_bottom = 114.0
+theme_override_fonts/font = ExtResource("2_4tqag")
+theme_override_font_sizes/font_size = 14
+text = "the beginings of a
+digital escape-room!
+
+(Find all three flowers
+before the time runs out…)"
+vertical_alignment = 1
 
 [connection signal="pressed" from="main/start/VBoxContainer/start_button" to="." method="_on_start_button_pressed"]
