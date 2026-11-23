@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dsf1cwyr8h23q" path="res://_SCENES_/duck.gd" id="6_623cq"]
 [ext_resource type="FontFile" uid="uid://ltonykgg8cng" path="res://_FILES_/mini_pixel_7/mini_pixel-7.ttf" id="7_iyvlp"]
 [ext_resource type="PackedScene" uid="uid://c2gd5ls2jh8t5" path="res://_SCENES_/house.tscn" id="8_62pbx"]
+[ext_resource type="PackedScene" uid="uid://jmriuml3e8v3" path="res://_SCENES_/inventory.tscn" id="8_71x6l"]
 [ext_resource type="AudioStream" uid="uid://bx6dixvjbu0g4" path="res://_FILES_/_SOUNDS/455324__rambler52__heavy-door-creaking_05.wav" id="9_62pbx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8f4lq"]
@@ -44,9 +45,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.779613, 1.3982446, 0)
 environment = SubResource("Environment_evtce")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=57421021]
-transform = Transform3D(-0.66201264, 0.28540766, -0.6930237, -0.052327793, 0.9047999, 0.4226097, 0.74766374, 0.3160373, -0.58405423, 0, 20.747799, 0)
+transform = Transform3D(0.5748544, -0.31875065, 0.75361836, -0.052327774, 0.90479994, 0.42260972, -0.81658083, -0.28237423, 0.5034486, 0.3695612, 20.747799, 0)
 light_color = Color(0.76587915, 0.6786545, 0.5107639, 1)
-light_energy = 0.1
+light_energy = 0.2
 shadow_enabled = true
 sky_mode = 1
 
@@ -102,6 +103,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Control" parent="Control" unique_id=1702182854 instance=ExtResource("8_71x6l")]
+layout_mode = 1
 
 [node name="Label" type="Label" parent="Control" unique_id=1444185257]
 layout_mode = 1

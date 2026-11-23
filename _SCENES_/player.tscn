@@ -18,7 +18,7 @@ mesh = SubResource("CapsuleMesh_evtce")
 shape = SubResource("CapsuleShape3D_tyfq0")
 
 [node name="baterka" type="SpotLight3D" parent="." unique_id=2001634091]
-transform = Transform3D(0.9585623, 0.06902728, 0.2763938, 0.049124353, 0.9156179, -0.399037, -0.28061563, 0.39607948, 0.8742859, 0.6986919, 0.18387365, 0)
+transform = Transform3D(0.9183608, 0.115667194, 0.37846327, 0.049124345, 0.91561794, -0.399037, -0.39268327, 0.38505173, 0.8351856, 0.6986919, 0.45932436, -0.8042964)
 light_color = Color(0.6517815, 0.44505334, 0.09548671, 1)
 light_energy = 7.0
 light_indirect_energy = 10.0

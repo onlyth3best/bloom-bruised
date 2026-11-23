@@ -1,9 +1,215 @@
 [gd_scene format=3 uid="uid://jmriuml3e8v3"]
 
-[node name="Inventory" type="Control" unique_id=1702182854]
+[ext_resource type="Script" uid="uid://b12sijt1nwhac" path="res://_SCENES_/inventoryControl.gd" id="1_fjju2"]
+[ext_resource type="FontFile" uid="uid://cp4h5x4klgb12" path="res://_FILES_/w95fa/W95F.otf" id="1_k5o51"]
+[ext_resource type="Script" uid="uid://bdx3c11v5nhsk" path="res://_SCENES_/inventory_handler.gd" id="1_qhgt4"]
+[ext_resource type="FontFile" uid="uid://dso6ewpnlr0ia" path="res://_FILES_/pixelfy/Pixelfy.ttf" id="2_qhgt4"]
+[ext_resource type="Script" uid="uid://xpwete0ado3r" path="res://_SCENES_/slotStuff.gd" id="3_fjju2"]
+[ext_resource type="FontFile" uid="uid://ltonykgg8cng" path="res://_FILES_/mini_pixel_7/mini_pixel-7.ttf" id="5_q4nqf"]
+
+[node name="Control" type="Control" unique_id=1702182854]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_fjju2")
+
+[node name="Panel" type="Panel" parent="." unique_id=388304026]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 9.0
+offset_right = 141.0
+offset_bottom = 209.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=648818265]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qhgt4")
+
+[node name="Slot1" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1553709512]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="#" type="Label" parent="Panel/VBoxContainer/Slot1" unique_id=484149063]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k5o51")
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot1Text" type="RichTextLabel" parent="Panel/VBoxContainer/Slot1" unique_id=1695580340]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+text = "…"
+script = ExtResource("3_fjju2")
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="Slot2" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1952570678]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="#" type="Label" parent="Panel/VBoxContainer/Slot2" unique_id=2037139519]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k5o51")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot1Text" type="RichTextLabel" parent="Panel/VBoxContainer/Slot2" unique_id=1371034311]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+text = "…"
+script = ExtResource("3_fjju2")
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="Slot3" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=149244297]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="#" type="Label" parent="Panel/VBoxContainer/Slot3" unique_id=1218548414]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k5o51")
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot1Text" type="RichTextLabel" parent="Panel/VBoxContainer/Slot3" unique_id=414784120]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+text = "…"
+script = ExtResource("3_fjju2")
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="Slot4" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1383759859]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="#" type="Label" parent="Panel/VBoxContainer/Slot4" unique_id=927028393]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k5o51")
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot1Text" type="RichTextLabel" parent="Panel/VBoxContainer/Slot4" unique_id=122811948]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+text = "…"
+script = ExtResource("3_fjju2")
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="Slot5" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1132227476]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="#" type="Label" parent="Panel/VBoxContainer/Slot5" unique_id=1001369573]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k5o51")
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot1Text" type="RichTextLabel" parent="Panel/VBoxContainer/Slot5" unique_id=1598770824]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+text = "…"
+script = ExtResource("3_fjju2")
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="Slot6" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1976027078]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="#" type="Label" parent="Panel/VBoxContainer/Slot6" unique_id=304643104]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k5o51")
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot1Text" type="RichTextLabel" parent="Panel/VBoxContainer/Slot6" unique_id=218322389]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+text = "…"
+script = ExtResource("3_fjju2")
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="Slot7" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=102985022]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="#" type="Label" parent="Panel/VBoxContainer/Slot7" unique_id=1702048748]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k5o51")
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot1Text" type="RichTextLabel" parent="Panel/VBoxContainer/Slot7" unique_id=1234668350]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+text = "…"
+script = ExtResource("3_fjju2")
+theme_override_fonts/normal_font = ExtResource("2_qhgt4")
+theme_override_fonts/bold_font = ExtResource("5_q4nqf")
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="Inv_Label" type="Label" parent="." unique_id=1467660331]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 0
+offset_left = 11.0
+offset_top = 12.0
+offset_right = 141.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("1_k5o51")
+text = " (I) Inventory:"
+horizontal_alignment = 1
+vertical_alignment = 1
