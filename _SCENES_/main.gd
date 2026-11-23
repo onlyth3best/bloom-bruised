@@ -8,10 +8,10 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_pressed("quit"):
 		get_tree().quit()
 
-func _on_creak_area_body_entered(body: Node3D) -> void:
+func _on_creak_area_body_entered(_body: Node3D) -> void:
 	creak.play()
 	print("area enteredddd")
