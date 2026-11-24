@@ -44,10 +44,10 @@ color = Color(0, 0, 0, 1)
 
 [node name="light" type="ColorRect" parent="." unique_id=1905097656]
 layout_mode = 0
-offset_left = -266.0
-offset_top = -318.0
-offset_right = 384.00006
-offset_bottom = 602.0
+offset_left = -238.0
+offset_top = -296.00003
+offset_right = 412.00006
+offset_bottom = 624.0
 rotation = 0.2617994
 color = Color(0.8835291, 0.21621078, 0.13322979, 0.13725491)
 
@@ -200,11 +200,12 @@ offset_right = 496.0
 offset_bottom = 114.0
 theme_override_fonts/font = ExtResource("2_4tqag")
 theme_override_font_sizes/font_size = 14
-text = "the beginings of a
+text = "the beginnings of a
 digital escape-room!
 
 (Find all three flowers
-before the time runs out…)"
+hidden within the bounds
+of the map…)"
 vertical_alignment = 1
 
 [connection signal="pressed" from="main/start/VBoxContainer/start_button" to="." method="_on_start_button_pressed"]
