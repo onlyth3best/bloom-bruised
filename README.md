@@ -6,6 +6,7 @@ made for expedition.hackclub.com
 
 inspired by lots of other wonderful indie horror games on itch :p 
 
+no setup required…
 ### play @ https://onlyth3best.itch.io/bloom-bruised !!!!!!!
 controls: WASD & space!
 (I've found that sometimes mouse capture doesn't work on itch.io for some reason, but you should still be able to move around, hopefully!!)
