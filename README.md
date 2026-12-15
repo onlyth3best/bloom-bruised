@@ -7,6 +7,8 @@ made for expedition.hackclub.com
 inspired by lots of other wonderful indie horror games on itch :p 
 
 ### play @ https://onlyth3best.itch.io/bloom-bruised !!!!!!!
+controls: WASD & space!
+(I've found that sometimes mouse capture doesn't work on itch.io for some reason, but you should still be able to move around, hopefully!!)
 = = = = = = = = = = = = = = = = =
 - My idea was to create something along the lines of an escape room, not exactly a point-and-click, but something based in a 3D map that gave room for the player to explore more! Something a little like Zelda shrines, from BotW or TotK.
 - some problems I encountered: in the beginning, I has problems with the camera and graphics as it had been a while since I set up a 3D Godot game from the start. Afterwards, I encountered related issues with the graphics effect I was going for, which lowers the resolution in order to make something like a low-res horror and give the aesthetic that I wanted it to.
