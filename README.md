@@ -6,7 +6,7 @@ made for expedition.hackclub.com
 
 inspired by lots of other wonderful indie horror games on itch :p 
 
-no setup required…
+
 ### play @ https://onlyth3best.itch.io/bloom-bruised !!!!!!!
 controls: WASD & space!
 (I've found that sometimes mouse capture doesn't work on itch.io for some reason, but you should still be able to move around, hopefully!!)
@@ -19,3 +19,9 @@ controls: WASD & space!
 
 <img width="1710" height="1112" alt="Snímek obrazovky 2026-12-14 v 9 36 28" src="https://github.com/user-attachments/assets/7e536acb-ce1f-4c01-885d-30ff5f2b71e8" />
 <img width="1710" height="1112" alt="Snímek obrazovky 2026-12-14 v 9 35 21" src="https://github.com/user-attachments/assets/b625039c-557f-46d8-ac43-fb3e6505d005" />
+
+
+= = = = = = = = = = = = = = = = =
+
+###setup!
+You should be able to copy the repository, either through the terminal or via GitHub Desktop. Then, once it's done, you can open the project in the Godot editor-- hence, you should be able to edit a version of the game!
